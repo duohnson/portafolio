@@ -1,5 +1,12 @@
 # DUOHNSON
 
+![nodejs](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![javascript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![html](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![css](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![smtp](https://img.shields.io/badge/SMTP-0078D4?logo=maildotru&logoColor=white)
+![licenc](https://img.shields.io/badge/Licencia-GPL%20v3.0-blue.svg)
+
 ## Descripción
 Portafolio personal de desarrollo backend, redes y administración Linux. Este proyecto muestra mis habilidades técnicas y formas de contacto.
 
