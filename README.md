@@ -1,61 +1,52 @@
-# | DUOHNSON | 
+# | DUOHNSON |
 
 ![nodejs](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
-![smtp](https://img.shields.io/badge/SMTP-0078D4?logo=maildotru&logoColor=white)
-![license](https://img.shields.io/badge/License-GPL%20v3.0-blue.svg)
+![license](https://img.shields.io/badge/License-Hippocratic%203.0-blue.svg)
 
 ## Description
+
 Personal portfolio focused on backend development, networking, and Linux administration. Centered on my learning journey in penetration testing and information security. This project showcases my technical skills and contact details.
 
 ## Technologies Used
+
 - Node.js
 - React
 - TypeScript
-- Railway
-- SMTP for sending emails
-- Basic security
+- Vite
+- Static hosting
 
 ## Installation and Usage
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/duohnson/portafolio
-    ```
+   cd portafolio
+   ```
 
 2. Install the dependencies:
    ```bash
-    pnpm install
-    ```
+   npm install
+   ```
 
-3. Set the environment variables in a `.env` file:
-    ```
-    PORT=8652
-    HOST=127.0.0.1
-    SMTP_HOST=
-    SMTP_PORT=587
-    SMTP_USER=
-    SMTP_PASS=
-    CONTACT_EMAIL=duohnson@gmail.com # You can email me here
-    ```
-
-4. Modify the website to add your personal information, projects, and contact details.
-
-5. Start the server:
+3. Start the development server:
    ```bash
-    pnpm start
-    ```
+   npm run dev
+   ```
 
-6. Open your portfolio at `http://localhost:8652`.
+4. Open the local URL shown in your terminal and edit `src/App.tsx` to update the portfolio content.
+
+5. Create a production build:
+   ```bash
+   npm run build
+   ```
+
+The static site is generated in `dist/` and can be deployed to any static hosting provider.
 
 ## Deployment
 
-I deploy on Railway, mainly because I don't have time to manage and secure the server; I focus on the code.
-
-## License
-
-This project is distributed under the GNU GPL v3.0 license. You can find the full text in the `LICENSE` file.
+The portfolio is a static React application and can be deployed to any static hosting provider.
 
 ## LEGAL AND ETHICAL NOTICE — EDUCATIONAL USE ONLY
 
