@@ -22,7 +22,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #000;
+  background-color: #000;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 7%) 1px, transparent 1.2px),
+    radial-gradient(ellipse at center, rgb(255 255 255 / 2%), transparent 72%);
+  background-size: 30px 30px, 100% 100%;
 }
 
 a {
@@ -76,10 +80,29 @@ a {
   color: var(--muted);
 }
 
+.brand-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+}
+
+.brand-note span {
+  transition: transform 160ms ease;
+}
+
+.brand:hover .brand-note span,
+.brand:focus-visible .brand-note span {
+  transform: translate(2px, -2px);
+}
+
 .github-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
   color: var(--white);
   text-decoration: none;
 }
@@ -89,8 +112,17 @@ a {
   transition: transform 160ms ease;
 }
 
-.github-link:hover span {
+.github-link:hover span,
+.github-link:focus-visible span {
   transform: translate(2px, -2px);
+}
+
+.github-link:hover,
+.github-link:focus-visible,
+.brand:hover .brand-note,
+.brand:focus-visible .brand-note {
+  border-color: #555;
+  color: var(--white);
 }
 
 .brand:focus-visible,
@@ -102,9 +134,152 @@ a {
 .intro {
   display: flex;
   flex: 1;
+  align-items: center;
+  padding-block: 100px;
+}
+
+.intro {
+  display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: center;
   padding-block: 100px;
+}
+
+.about {
+  border-top: 1px solid var(--line);
+  padding-block: 80px 112px;
+}
+
+.about > .eyebrow {
+  margin-bottom: 32px;
+}
+
+.about-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background:
+    linear-gradient(#050505, #050505) padding-box,
+    linear-gradient(
+        135deg,
+        rgb(64 201 255 / 34%),
+        rgb(255 255 255 / 8%),
+        rgb(232 28 255 / 22%)
+      )
+      border-box;
+  transition: transform 300ms ease;
+}
+
+.about-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(64 201 255 / 35%),
+    rgb(232 28 255 / 25%)
+  );
+  content: '';
+  filter: blur(20px);
+  opacity: 0.12;
+  pointer-events: none;
+  transition:
+    filter 300ms ease,
+    opacity 300ms ease;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+}
+
+.about-card:hover::after {
+  filter: blur(25px);
+  opacity: 0.24;
+}
+
+.about-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.about-card h2 {
+  margin: 20px 0 18px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.about-description {
+  display: grid;
+  gap: 14px;
+  max-width: 58ch;
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.about-description p {
+  margin: 0;
+}
+
+.about-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-interests {
+  margin: 0 0 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.about-interests .about-kicker {
+  margin-bottom: 14px;
+}
+
+.about-interests .about-focus {
+  margin: 0;
+}
+
+.about-focus li {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.about-link span {
+  transition: transform 160ms ease;
+}
+
+.about-link:hover span,
+.about-link:focus-visible span {
+  transform: translate(2px, -2px);
 }
 
 .eyebrow {
@@ -119,7 +294,7 @@ a {
 
 h1 {
   margin: 0;
-  font-size: clamp(3.5rem, 9.5vw, 8.5rem);
+  font-size: clamp(1.75rem, 4.75vw, 4.25rem);
   font-weight: 500;
   letter-spacing: -0.085em;
   line-height: 0.96;
@@ -190,12 +365,20 @@ h1 span {
     padding-block: 90px;
   }
 
+  .about {
+    padding-block: 64px 80px;
+  }
+
+  .about-card {
+    padding: 24px;
+  }
+
   .eyebrow {
     font-size: 0.58rem;
   }
 
   h1 {
-    font-size: clamp(3.1rem, 13vw, 5.2rem);
+    font-size: clamp(1.55rem, 6.5vw, 2.6rem);
   }
 
   .focus {
@@ -217,5 +400,6 @@ h1 span {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
