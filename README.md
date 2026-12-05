@@ -1,35 +1,35 @@
-# DUOHNSON
+# | DUOHNSON | 
 
 ![nodejs](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![javascript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![html](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![css](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![smtp](https://img.shields.io/badge/SMTP-0078D4?logo=maildotru&logoColor=white)
-![licenc](https://img.shields.io/badge/Licencia-GPL%20v3.0-blue.svg)
+![license](https://img.shields.io/badge/License-GPL%20v3.0-blue.svg)
 
-## Descripción
-Portafolio personal de desarrollo backend, redes y administración Linux. Este proyecto muestra mis habilidades técnicas y formas de contacto.
+## Description
+Personal portfolio focused on backend development, networking, and Linux administration. Centered on my learning journey in penetration testing and information security. This project showcases my technical skills and contact details.
 
-## Tecnologías utilizadas
+## Technologies Used
 - Node.js
-- Template
-- CSS3 - HTML5
-- JavaScript
-- Cloudflare Tunnel
-- SMTP para envío de emails
-- Seguridad básica
+- React
+- TypeScript
+- Railway
+- SMTP for sending emails
+- Basic security
 
-## Instalación y uso
+## Installation and Usage
 
-1. Clona el repositorio:
+1. Clone the repository:
    ```bash
    git clone https://github.com/duohnson/portafolio
     ```
-2. Instala las dependencias:
+
+2. Install the dependencies:
    ```bash
-    npm install
+    pnpm install
     ```
-3. Configura las variables de entorno en un archivo `.env`:
+
+3. Set the environment variables in a `.env` file:
     ```
     PORT=8652
     HOST=127.0.0.1
@@ -37,36 +37,46 @@ Portafolio personal de desarrollo backend, redes y administración Linux. Este p
     SMTP_PORT=587
     SMTP_USER=
     SMTP_PASS=
-    CONTACT_EMAIL=duohnson@gmail.com
+    CONTACT_EMAIL=duohnson@gmail.com # You can email me here
     ```
-4. Modificar el sitio web para agregar tu información personal, proyectos y formas de contacto.
 
-5. Inicia el servidor:
+4. Modify the website to add your personal information, projects, and contact details.
+
+5. Start the server:
    ```bash
-    npm start
+    pnpm start
     ```
-6. Accede a tu portafolio en `http://localhost:8652`.
 
-## Estilo y música
+6. Open your portfolio at `http://localhost:8652`.
 
-El estilo inspirado en Zelda está en `assets/css/main.css`. Las secciones y la navegación mantienen la estructura del portafolio.
+## Deployment
 
-La canción está en `src/music/cancion-zelda.m4a` y se controla desde `assets/js/musica.js`. Se reproduce en bucle al 5 % de volumen. Si el navegador bloquea el inicio automático, comienza tras el primer clic o una tecla. El botón de la cabecera permite pausarla; también se pausa al ocultar la pestaña.
+I deploy on Railway, mainly because I don't have time to manage and secure the server; I focus on the code.
 
-## Despliegue
-Para desplegar tu portafolio, puedes usar servicios como Heroku, Vercel o DigitalOcean. Asegúrate de configurar las variables de entorno en el entorno de producción.
+## License
 
-En mi caso yo uso un servidor local con Cloudflare Tunnel para exponerlo públicamente sin necesidad de un hosting tradicional.
+This project is distributed under the GNU GPL v3.0 license. You can find the full text in the `LICENSE` file.
 
-Para más información, puedes seguir mi guía paso a paso para configurar Cloudflare Tunnel con tu aplicación Node.js: https://github.com/duohnson/configure-cloudflared-tunnel
+## LEGAL AND ETHICAL NOTICE — EDUCATIONAL USE ONLY
 
-¿Porque uso Cloudflare Tunnel?
+This repository is strictly intended for **educational purposes, cybersecurity research, and penetration testing in controlled and authorized environments**.
 
-Me permite exponer mi servidor local de forma segura sin necesidad de configurar DNS o abrir puertos en mi router. Es ideal para proyectos personales y pruebas rápidas. Además, Cloudflare ofrece protección contra ataques DDoS y otras amenazas, lo que añade una capa extra de seguridad a mi portafolio.
+Its purpose is to strengthen technical knowledge, identify vulnerabilities, and promote a responsible cybersecurity culture.
 
-## Licencia
-Este proyecto se distribuye bajo la licencia GNU GPL v3.0. Puedes consultar el texto completo en el archivo `LICENSE`.
+**Malicious use, unauthorized access, or any activity that compromises the security, privacy, or integrity of systems belonging to others is neither promoted, endorsed, nor justified.**
 
-Créditos: este sitio toma inspiración visual y estructural en parte del portafolio de Jesús Chapman (https://jesuschapman.me/) y la sección de OpenLat.dev (https://openlat.dev/JesusChapman).
+All activities must be conducted with explicit authorization and in compliance with applicable laws and regulations.
 
-UTILIZAR SOLO PARA FINES EDUCATIVOS, NO PARA PROYECTOS REALES O DE PRODUCCIÓN. ESTE PROYECTO ES UN EJEMPLO BÁSICO Y RAPIDO PARA MI PORTAFOLIO, Y NO INCLUYE TODAS LAS MEJORES PRÁCTICAS DE SEGURIDAD O ESCALABILIDAD.
+**Knowledge is a tool. Ethics determine how it is used.**
+
+## License
+
+### License & Ethical Use
+
+This project is licensed under the **Hippocratic License 3.0 (HL3)**.
+
+It is intended exclusively for cybersecurity education, security research, and authorized penetration testing.
+
+**Unauthorized access, malicious exploitation, data theft, service disruption, and any unlawful activity are strictly prohibited under this project's ethical use policy.**
+
+Security knowledge should be used to protect systems, never to compromise them.
