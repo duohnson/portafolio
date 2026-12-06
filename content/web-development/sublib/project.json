@@ -1,0 +1,8 @@
+{
+  "platform": "Client project",
+  "title": "Subli'B",
+  "description": "A custom business management website for a local personalized sublimation shop.",
+  "tags": ["Express", "JavaScript", "PostgreSQL", "Inventory"],
+  "website": "https://subli-b.com/",
+  "repository": "https://github.com/duohnson/subli-b"
+}

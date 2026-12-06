@@ -208,7 +208,7 @@ function Content() {
                 </nav>
               )}
               {selectedProject.Writeup && (
-                <div className="project-writeup markdown-writeup">
+                <div className="project-writeup">
                   <Suspense fallback={null}>
                     <selectedProject.Writeup
                       screenshots={selectedProject.screenshots}

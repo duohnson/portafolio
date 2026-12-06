@@ -20,7 +20,7 @@ export type Project = ProjectMetadata & {
 };
 
 const writeupModules = import.meta.glob<{ default: ComponentType<ProjectWriteupProps> }>(
-  '../content/*/*.tsx',
+  '../content/*/*/index.tsx',
 );
 const screenshotFiles = import.meta.glob('../content/*/*/screenshots/*.{png,jpg,jpeg,webp,gif}', {
   eager: true,
@@ -39,7 +39,7 @@ export const projects: Project[] = projectMetadata.map(({ type, slug, ...metadat
     ...metadata,
     slug,
     type: type as ProjectType,
-    Writeup: lazy(writeupModules[`../content/${type}/${slug}.tsx`]),
+    Writeup: lazy(writeupModules[`../content/${type}/${slug}/index.tsx`]),
     screenshots,
   };
 });

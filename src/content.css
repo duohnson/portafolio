@@ -170,8 +170,8 @@
 .project-external-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
 .project-external-links a { padding: 10px 13px; border: 1px solid var(--archive-line); border-radius: 6px; color: var(--white); font-family: var(--mono); font-size: .65rem; letter-spacing: .06em; text-decoration: none; }
 .project-external-links a:hover { border-color: #d5d5d5; background: rgb(255 255 255 / 5%); }
-.markdown-writeup p { margin-bottom: 1.25rem; }
-.markdown-writeup p:has(.inline-writeup-image) { max-width: 100%; margin: 1.7rem 0 2rem; }
+.project-writeup > p { margin-bottom: 1.25rem; }
+.project-writeup > p:has(.inline-writeup-image) { max-width: 100%; margin: 1.7rem 0 2rem; }
 .inline-writeup-image { display: grid; width: min(100%, 760px); gap: 9px; padding: 0; overflow: hidden; border: 1px solid var(--archive-line); background: rgb(255 255 255 / 2%); color: var(--muted); text-align: left; cursor: zoom-in; }
 .inline-writeup-image img { display: block; width: 100%; max-height: 560px; object-fit: contain; object-position: top; background: #090909; transition: opacity 180ms ease; }
 .inline-writeup-image > span { padding: 0 12px 12px; font-family: var(--mono); font-size: .62rem; letter-spacing: .025em; line-height: 1.6; }

@@ -46,12 +46,13 @@ The static site is generated in `dist/` and can be deployed to any static hostin
 
 ## Adding projects
 
-Add one `.tsx` file under `content/<type>/<slug>.tsx`. Put its screenshots in
-`content/<type>/<slug>/screenshots/`. For example,
-`content/pentesting/example-machine.tsx` generates
+Add a folder under `content/<type>/<slug>/` with a `project.json` metadata file,
+an `index.tsx` React page, and optional screenshots under `screenshots/`. For
+example, `content/pentesting/example-machine/index.tsx` generates
 `/content/pentesting/example-machine/`. The build discovers it automatically;
-no central project list needs editing. See [content/README.md](content/README.md)
-for the file format.
+no central project list needs editing. The page is regular React JSX. Import
+`Screenshot` from `src/ProjectWriteup` to display a screenshot and connect it to
+the gallery lightbox. See [content/README.md](content/README.md) for the format.
 
 ## Deployment
 

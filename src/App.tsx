@@ -43,7 +43,7 @@ function App() {
         <p className="eyebrow">PRACTICE-DRIVEN EXPERIENCE <span>/</span> 001</p>
         <h1>
           Pentesting & <br />
-          <span>Privilege Escalation.</span>
+          <span>Offensive Security.</span>
         </h1>
         <p className="summary">
           Continuous Learning, Practical Skills in Ethical Hacking.
