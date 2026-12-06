@@ -44,6 +44,15 @@ Personal portfolio focused on backend development, networking, and Linux adminis
 
 The static site is generated in `dist/` and can be deployed to any static hosting provider.
 
+## Adding projects
+
+Add one `.tsx` file under `content/<type>/<slug>.tsx`. Put its screenshots in
+`content/<type>/<slug>/screenshots/`. For example,
+`content/pentesting/example-machine.tsx` generates
+`/content/pentesting/example-machine/`. The build discovers it automatically;
+no central project list needs editing. See [content/README.md](content/README.md)
+for the file format.
+
 ## Deployment
 
 The portfolio is a static React application and can be deployed to any static hosting provider.
