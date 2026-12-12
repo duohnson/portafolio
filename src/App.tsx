@@ -19,7 +19,8 @@ const profile = {
 };
 
 const featuredProjectKeys: { type: ProjectType; slug: string; screenshot?: string }[] = [
-  { type: 'pentesting', slug: 'nexus', screenshot: 'capture1.png' },
+  { type: 'pentesting', slug: 'nahamstore', screenshot: 'captura1.png' },
+  { type: 'pentesting', slug: 'twomillion', screenshot: 'thumbnail.png' },
 ];
 
 const featuredProjects = featuredProjectKeys.flatMap(({ type, slug, screenshot }) => {
