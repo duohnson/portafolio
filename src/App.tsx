@@ -1,6 +1,6 @@
 import SiteHeader from './SiteHeader';
-import { projects } from './projectData';
-import { projectTypes, type ProjectType } from './projectTypes';
+import { projects, type ProjectType } from './projects';
+import { projectTypes } from './projectTypes';
 import { siteHref } from './sitePaths';
 
 const profile = {

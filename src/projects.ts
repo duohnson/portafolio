@@ -1,7 +1,9 @@
 import { lazy, type ComponentType } from 'react';
-import type { ProjectType } from './projectTypes';
 import type { ProjectWriteupProps } from './ProjectWriteup';
+import { projectTypes, type ProjectType } from './projectTypes';
 import { projectMetadata } from 'virtual:project-metadata';
+
+export { projectTypes, type ProjectType };
 
 type ProjectMetadata = {
   platform: string;

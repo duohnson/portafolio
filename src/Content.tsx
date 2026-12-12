@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useState } from 'react';
-import { projects } from './projectData';
+import { projects } from './projects';
 import { projectTypes } from './projectTypes';
 import SiteHeader from './SiteHeader';
 import { routePath, siteHref } from './sitePaths';

@@ -1,83 +1,79 @@
 # | DUOHNSON |
 
-![nodejs](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
-![license](https://img.shields.io/badge/License-Hippocratic%203.0-blue.svg)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-Hippocratic%203.0-blue.svg)
 
-## Description
+Personal portfolio focused on backend development, networking, Linux administration, and my learning journey in penetration testing and information security. It showcases my technical skills, project writeups, and contact details.
 
-Personal portfolio focused on backend development, networking, and Linux administration. Centered on my learning journey in penetration testing and information security. This project showcases my technical skills and contact details.
+## Technologies
 
-## Technologies Used
+- Node.js, React, TypeScript, and Vite
+- Static site generation with project pages discovered from `content/`
+- Docker and Docker Compose for container deployment
 
-- Node.js
-- React
-- TypeScript
-- Vite
-- Static hosting
+## Local development
 
-## Installation and Usage
+Requirements: Node.js 24 or later and npm.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/duohnson/portafolio
-   cd portafolio
-   ```
+```bash
+git clone https://github.com/duohnson/portafolio.git
+cd portafolio
+npm ci
+npm run dev
+```
 
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
+Vite prints the local development URL. To create and preview a production build:
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run build
+npm run preview
+```
 
-4. Open the local URL shown in your terminal and edit `src/App.tsx` to update the portfolio content.
+The generated static site is written to `dist/` and can also be hosted by a static hosting provider.
 
-5. Create a production build:
-   ```bash
-   npm run build
-   ```
+## Add a project
 
-The static site is generated in `dist/` and can be deployed to any static hosting provider.
+Create a directory under `content/<type>/<slug>/` with a `project.json`, an `index.tsx` writeup, and optional screenshots in `screenshots/`. For example:
 
-## Adding projects
+```text
+content/
+└── pentesting/
+    └── example-machine/
+        ├── project.json
+        ├── index.tsx
+        └── screenshots/
+            └── scan.png
+```
 
-Add a folder under `content/<type>/<slug>/` with a `project.json` metadata file,
-an `index.tsx` React page, and optional screenshots under `screenshots/`. For
-example, `content/pentesting/example-machine/index.tsx` generates
-`/content/pentesting/example-machine/`. The build discovers it automatically;
-no central project list needs editing. The page is regular React JSX. Import
-`Screenshot` from `src/ProjectWriteup` to display a screenshot and connect it to
-the gallery lightbox. See [content/README.md](content/README.md) for the format.
+The build discovers project pages automatically. Project metadata supports `platform`, `title`, `description`, `tags`, and optional `website` and `repository` fields. See [content/README.md](content/README.md) for the writeup format and screenshot helper.
 
-## Deployment
+## Docker deployment
 
-The portfolio is a static React application and can be deployed to any static hosting provider.
+Build and start the production site with Docker Compose:
 
-## LEGAL AND ETHICAL NOTICE — EDUCATIONAL USE ONLY
+```bash
+docker compose up --build -d
+```
 
-This repository is strictly intended for **educational purposes, cybersecurity research, and penetration testing in controlled and authorized environments**.
+The site is available at `http://localhost:3000`. Set `PORT` in the environment or in a `.env` file to change the host port, for example `PORT=8080`. To stop the service:
 
-Its purpose is to strengthen technical knowledge, identify vulnerabilities, and promote a responsible cybersecurity culture.
+```bash
+docker compose down
+```
 
-**Malicious use, unauthorized access, or any activity that compromises the security, privacy, or integrity of systems belonging to others is neither promoted, endorsed, nor justified.**
+The image builds the static files in a separate stage, then serves them from a small Node.js runtime. The container runs as the unprivileged `node` user with a read-only root filesystem, dropped Linux capabilities, `no-new-privileges`, and a health check.
 
-All activities must be conducted with explicit authorization and in compliance with applicable laws and regulations.
+## Version history
 
-**Knowledge is a tool. Ethics determine how it is used.**
+Release notes and the standard update template are in [`pkg/versioned/`](pkg/versioned/).
+
+## Legal and ethical notice — educational use only
+
+This repository is intended for cybersecurity education, security research, and penetration testing in controlled and authorized environments. Malicious use, unauthorized access, or activity that compromises the security, privacy, or integrity of systems belonging to others is not promoted or endorsed. Conduct all activities with explicit authorization and in compliance with applicable laws and regulations.
 
 ## License
 
-### License & Ethical Use
-
-This project is licensed under the **Hippocratic License 3.0 (HL3)**.
-
-It is intended exclusively for cybersecurity education, security research, and authorized penetration testing.
-
-**Unauthorized access, malicious exploitation, data theft, service disruption, and any unlawful activity are strictly prohibited under this project's ethical use policy.**
-
-Security knowledge should be used to protect systems, never to compromise them.
+This project is licensed under the Hippocratic License 3.0. See [LICENSE](LICENSE) for the full terms and ethical use policy.
