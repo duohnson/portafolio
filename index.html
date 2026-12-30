@@ -9,9 +9,201 @@
       content="DUOHNSON's personal portfolio: Penetration testing, Linux, and Networking."
     />
     <title>DUOHNSON — Pentesting</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+      :root {
+        font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+        color: #e8e8e8;
+        background: #050505;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --white: #e8e8e8;
+        --muted: #969696;
+        --line: #303030;
+        --mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --accent: #f0f0f0;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #050505;
+        background-image: radial-gradient(circle, rgb(255 255 255 / 8%) 1px, transparent 1.2px);
+        background-size: 28px 28px;
+      }
+      a { color: inherit; }
+      .portfolio {
+        display: flex;
+        width: min(100% - 96px, 1120px);
+        min-height: 100svh;
+        flex-direction: column;
+        margin-inline: auto;
+      }
+      .masthead, .footer { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); }
+      .masthead { min-height: 88px; gap: 18px; border-bottom: 1px solid var(--line); }
+      .brand-name { color: var(--white); font-size: .86rem; font-weight: 700; letter-spacing: .1em; text-decoration: none; }
+      .github-link, .eyebrow, .focus-label, .footer { font-size: .65rem; letter-spacing: .08em; }
+      .eyebrow, .focus-label, .footer { color: var(--muted); }
+      .github-link { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; border: 1px solid var(--line); text-decoration: none; transition: color 160ms ease, border-color 160ms ease; }
+      .github-link { color: var(--white); }
+      .github-link:hover, .github-link:focus-visible { border-color: var(--accent); color: var(--accent); }
+      .github-link span, .about-link span { transition: transform 160ms ease; }
+      .github-link:hover span, .about-link:hover span { transform: translate(2px, -2px); }
+      a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+      .intro { display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 500px; padding-block: 90px; }
+      .eyebrow { margin: 0 0 30px; font-family: var(--mono); }
+      .eyebrow span { padding-inline: 5px; color: #555; }
+      h1 { margin: 0; font-size: clamp(2.6rem, 6.4vw, 5.6rem); font-weight: 500; letter-spacing: -.075em; line-height: 1.02; }
+      h1 span { color: var(--accent); }
+      .summary { max-width: 420px; margin: 30px 0 0; color: #a8a8a8; font-size: clamp(.98rem, 1.4vw, 1.1rem); line-height: 1.75; }
+      .focus { display: flex; align-items: baseline; gap: 22px; margin-top: 52px; }
+      .focus-label { flex: 0 0 auto; font-family: var(--mono); }
+      .focus ul { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; color: var(--white); font-family: var(--mono); font-size: .75rem; list-style: none; }
+      .focus li::before { content: '— '; color: var(--accent); }
+      .about { border-top: 1px solid var(--line); padding-block: 78px 110px; }
+      .about > .eyebrow { margin-bottom: 28px; }
+      .about-card {
+        position: relative;
+        width: min(100%, 760px);
+        padding: clamp(26px, 5vw, 48px);
+        border: 1px solid rgb(255 255 255 / 3%);
+        border-radius: 24px;
+        background: #171717;
+        box-shadow:
+          18px 18px 42px rgb(0 0 0 / 75%),
+          -12px -12px 36px rgb(255 255 255 / 3%),
+          inset 1px 1px 1px rgb(255 255 255 / 4%),
+          inset -1px -1px 1px rgb(0 0 0 / 45%);
+        transition: box-shadow 240ms ease, transform 240ms ease;
+      }
+      .about-card:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          22px 22px 48px rgb(0 0 0 / 78%),
+          -14px -14px 38px rgb(255 255 255 / 4%),
+          inset 1px 1px 1px rgb(255 255 255 / 5%),
+          inset -1px -1px 1px rgb(0 0 0 / 45%);
+      }
+      .about-kicker { margin: 0; color: var(--accent); font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; }
+      .about-card h2 { margin: 18px 0 24px; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -.06em; }
+      .about-description { display: grid; gap: 14px; max-width: 62ch; margin: 0; color: #a8a8a8; font-size: .96rem; line-height: 1.85; }
+      .about-description p { margin: 0; }
+      .about-focus { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; padding: 0; list-style: none; }
+      .about-focus li { padding: 7px 10px; border: 1px solid var(--line); color: var(--white); font-family: var(--mono); font-size: .65rem; }
+      .about-interests { margin: 0 0 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .about-interests .about-kicker { margin-bottom: 14px; }
+      .about-interests .about-focus { margin: 0; }
+      .about-interests .about-focus li {
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          background-color 180ms ease,
+          color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .about-interests .about-focus li:hover {
+        transform: translateY(-3px);
+        border-color: #888;
+        background: rgb(240 240 240 / 7%);
+        color: #fff;
+        box-shadow: 0 8px 18px rgb(0 0 0 / 28%), 0 0 14px rgb(255 255 255 / 5%);
+      }
+      .about-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-family: var(--mono); font-size: .65rem; letter-spacing: .08em; text-decoration: none; }
+      .footer { min-height: 72px; border-top: 1px solid var(--line); font-family: var(--mono); }
+
+      @media (max-width: 720px) {
+        .portfolio { width: calc(100% - 40px); }
+        .masthead { min-height: 76px; }
+        .masthead { flex-wrap: wrap; gap: 12px; padding-block: 12px; }
+        .intro { min-height: 520px; padding-block: 78px; }
+        h1 { font-size: clamp(2.4rem, 9vw, 4rem); }
+        .about { padding-block: 62px 78px; }
+        .focus { align-items: flex-start; flex-direction: column; gap: 14px; margin-top: 40px; }
+        .footer { min-height: 64px; font-size: .54rem; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; transition-delay: 0ms !important; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="portfolio">
+      <header class="masthead">
+        <span class="brand-name">DUOHNSON</span>
+        <a class="github-link" href="https://github.com/duohnson" target="_blank" rel="noopener noreferrer">
+          GITHUB <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <section class="intro" id="home">
+        <p class="eyebrow">PRACTICE-DRIVEN EXPERIENCE <span>/</span> 001</p>
+        <h1>
+          Pentesting &amp; <br />
+          <span>Offensive Security.</span>
+        </h1>
+        <p class="summary">
+          Continuous Learning, Practical Skills in Ethical Hacking.
+        </p>
+        <div class="focus">
+          <span class="focus-label">FOCUS</span>
+          <ul>
+            <li>Pentesting</li>
+            <li>Linux</li>
+            <li>Networking</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <p class="eyebrow">WHO AM I? <span>/</span> 002</p>
+        <article class="about-card">
+          <p class="about-kicker">ABOUT ME / DUOHNSON</p>
+          <h2 id="about-title">Daniel Uohnson</h2>
+          <div class="about-description">
+            <p>
+              Systems engineering student, i am also self-taught and cybersecurity practitioner focused on Red Team, Hacking Techniques, Methodologies, Privilege Escalation and Web Exploitation, with a strong interest in Linux and networks.
+            </p>
+            <p>
+              You can visit my GitHub repository where I have my writeups code and exposure.
+            </p>
+          </div>
+          <ul class="about-focus">
+            <li>Pentesting</li>
+            <li>Linux</li>
+            <li>Networking</li>
+          </ul>
+          <div class="about-interests">
+            <p class="about-kicker">CURRENTLY EXPLORING</p>
+            <ul class="about-focus">
+              <li>Red Teaming</li>
+              <li>Hacking Techniques &amp; Methodologies</li>
+              <li>Privilege Escalation</li>
+              <li>Web Exploitation</li>
+              <li>Windows</li>
+              <li>Active Directory (Learning)</li>
+            </ul>
+          </div>
+          <a
+            class="about-link"
+            href="https://github.com/duohnson"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            EXPLORE MY GITHUB <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 DUOHNSON</span>
+        <span>AUTHORIZED PRACTICE ONLY</span>
+      </footer>
+    </main>
   </body>
 </html>

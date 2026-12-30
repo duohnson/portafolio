@@ -4,22 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "start": "serve --single --listen ${PORT:-3000} dist"
+    "dev": "npm run build && npm start",
+    "build": "mkdir -p dist && cp index.html dist/",
+    "preview": "npm start",
+    "start": "serve --listen ${PORT:-3000} dist"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-markdown": "^10.1.0",
     "serve": "^14.2.8"
-  },
-  "devDependencies": {
-    "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0",
-    "@vitejs/plugin-react": "^4.7.0",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
   }
 }
